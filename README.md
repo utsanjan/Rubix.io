@@ -1,41 +1,121 @@
 <h1 align="center">
-  <br>
   <a href="https://github.com/utsanjan/Rubix.io">
-  <img src="https://lh3.googleusercontent.com/-PvHGr9rLu8o/YMRbRFUtMzI/AAAAAAAAiBw/KYMXz2gepkggi2Jcy0EvHBkoD2KI8_hIACLcBGAsYHQ/w200-h200/icon.png"
-  alt="Rubix.io" width=150>
-  </a><br>
-  Rubix.io
+    <img src="docs/icon.png" alt="Rubix.io" width="128">
+  </a>
   <br>
-</h1>  
-
-<p align="center">A minimal Rubik's cube Game that can be played virtually on your Android</p><br>
+  Rubix.io
+</h1>
 
 <p align="center">
-<a href="https://play.google.com/store/apps/details?id=com.dopesatan.rubik.io">
-<img src="https://lh3.googleusercontent.com/-b-7XrhV_us0/YMSDWOvJxoI/AAAAAAAAiEc/__wX1TVqmuYIk-kZAIclJZ_KNdH_OqrmQCLcBGAsYHQ/en_badge_web_generic.png"
-alt="Rubix.io Game on Play Store"  width=250></a></p><br>
+  A minimal 3D cube game with a speed timer for Android, built around the 2014 Rubik's Cu
+
+<p align="center">be Google Doodle.
+</p>
+  <a href="https://play.google.com/store/apps/details?id=com.dopesatan.rubik.io">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220">
+  </a>
+</p>
+
 <p align="center">
-<img src="https://lh3.googleusercontent.com/-j84tpxRYQRU/YMRkQQEOW5I/AAAAAAAAiC4/9AoCezNIpSoF354fI15OeH2BRIPAFaXrwCLcBGAsYHQ/s16000/image.png" width=120 height=auto> <img src="https://lh3.googleusercontent.com/-CKu7pzWONoU/YMRlHDFq02I/AAAAAAAAiDU/y7bdoJIgY-cH6Mn9u9lyZ7LL7hvKARdmACLcBGAsYHQ/s16000/image.png" width=120 height=auto> <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRCA_I58hVb1eQ9VYIVSYHRkqDCT8IIhxZNCR1oD5f_JjETe03f17zKLMTDw_LpJMM56uFfFTkXgq4FMksORXrz6Hpwqxy4Sm5LCu7-wM5AcEmUzKNJ7AKuNo6FNDdfyVxX0njSU9AFe-xMHcgELdR7BFOuAaunL6NuKN0wkoX6OawBduoVKKGsa_j8e0/s16000/rubix.io(2).png" width=120 height=auto> <img src="https://lh3.googleusercontent.com/-8pQtB3Bb82k/YMRljK9IRHI/AAAAAAAAiDg/c0nuR10HJ1sk0B2TWULlXxb-NUUGSBLFwCLcBGAsYHQ/s16000/image.png" width=120 height=auto> <img src="https://lh3.googleusercontent.com/-e2rEjRq-uno/YMRlufJ-DaI/AAAAAAAAiDo/H7CwqLQF2ZIBfXqdBUzZQXwfFd6dD-3swCLcBGAsYHQ/s16000/image.png" width=120 height=auto> </p>
+  <img src="https://img.shields.io/badge/Android-9.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 9.0+">
+  <img src="https://img.shields.io/badge/offline-100%25-blue" alt="Works offline">
+  <img src="https://img.shields.io/badge/ads-none-brightgreen" alt="No ads">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/utsanjan/Rubix.io" alt="License: GPL-3.0"></a>
+</p>
 
-## 🕹️ Features
-- Fully offline gameplay.
-- No ads are implemented in it.
-- Simple and minimal UI experience.
-- Compete with your friends & family.
-- Easily evaluate the speed of your moves.
+<p align="center">
+  <img src="docs/screenshots/play-3x3.webp" width="180" alt="Solving the 3×3">
+  <img src="docs/screenshots/cubes-and-challenges.webp" width="180" alt="Cubes and challenges">
+  <img src="docs/screenshots/play-2x2.webp" width="180" alt="2×2 cube">
+  <img src="docs/screenshots/dark-7x7.webp" width="180" alt="7×7 cube in dark mode">
+  <img src="docs/screenshots/menu-dark.webp" width="180" alt="Menu in dark mode">
+</p>
 
-## 🛠️ Compatibility
-Any Android version from Android 9.0 or above is compatible with this app.
-<br>Android 12 support is also introduced with the initial beta release.
+## Features
 
-## ✒️ Credits 
-### [Google Doodle Games](https://www.google.com/doodles?q=games)<br>
-**The idea of this project is acquired mostly from<br>
-the Rubik's Cube game on the Google Doodle Archive.<br>
-Hence, tried converting it into an Android app, also<br>
-added the stopwatch to evaluate your moves in the game.**
+- **The doodle's cube.** The 3×3 is the original 2014 Google Doodle, playable on your phone with the same feel: swipe across it to twist a layer, swipe beside it to turn the whole cube.
+- **Six cube sizes.** 2×2 up to 7×7, all drawn and played the same way as the doodle.
+- **Challenges.** A daily challenge (the same scramble for everyone each day), Blindfold, One face, Fewest moves and a 3-minute Timed attack.
+- **Speed timer.** The clock starts on your first move and stops when the cube is solved, with optional 15-second inspection.
+- **Statistics.** Best time, average of 5 and 12, and full history, kept per cube and per challenge.
+- **Pick up where you left off.** An unfinished game is saved and comes back paused the next time you open the app.
+- **Undo, pause and three difficulty levels** (easy, normal and hard scrambles).
+- **Light and dark theme**, or follow the system, with Material 3 design.
+- **Private.** Fully offline: no internet permission, no ads, no analytics and no accounts. See the [privacy policy](PRIVACY.md).
 
-## 📞 Contacts
+## Cubes and challenges
 
-For Queries: [My Instagram Profile](https://www.instagram.com/utsanjan/)  
-[Check Out My YouTube Channel](https://www.youtube.com/DopeSatan)
+| Cubes | Challenges (on the 3×3) |
+|---|---|
+| 2×2 Pocket cube | **Daily challenge**: the same scramble for everyone, every day |
+| **3×3 Classic** (the default; the original doodle) | **Blindfold**: study the cube, then every sticker turns grey after your first move |
+| 4×4 Revenge | **One face**: beginner goal, make any one face a single colour |
+| 5×5 Professor | **Fewest moves**: no rush, your score is the number of moves |
+| 6×6 and 7×7 V-Cube | **Timed attack**: solve as many easy scrambles as you can in 3 minutes |
+
+Switch between them with the button at the top of the game screen.
+
+## How it works
+
+Every cube runs in a WebView as plain HTML, CSS and JavaScript, using CSS 3D transforms, with no canvas, WebGL or game engine.
+
+- **3×3 Classic and the daily challenge** use the original doodle files (`index.html`, the Cuber cube engine and `main3.js`).
+- **The other sizes and the challenges** use `puzzle.html` and `puzzles.js`, a small engine written to look and play exactly like the doodle: the same colours, angle, stickers, shadow and swipe controls.
+- **The Android side** (Java) hosts the WebView and handles the timer, statistics, settings, saving and menus.
+
+```
+app/src/main/
+├── assets/rubiks/logos/2014/rubiks/iframe/
+│   ├── index.html          # the doodle's 3×3
+│   ├── puzzle.html         # 2×2 to 7×7 and the challenges
+│   └── scripts/
+│       ├── cuber.min.js    # the doodle's cube engine
+│       ├── main3.js        # the doodle's game script, with app hooks
+│       └── puzzles.js      # doodle-style engine for the other cubes
+└── java/com/dopesatan/rubik/io/
+    ├── MainActivity.java   # game screen, timer, WebView bridge
+    ├── Puzzles.java        # the list of cubes and challenges
+    ├── GameStore.java      # settings, solves and saved game
+    ├── StatisticsActivity.java
+    └── SettingsActivity.java
+```
+
+## Building
+
+You need Android Studio (or the Android SDK) and JDK 17 or newer.
+
+```sh
+git clone https://github.com/utsanjan/Rubix.io.git
+cd Rubix.io
+./gradlew installDebug     # build and install on a connected device or emulator
+./gradlew testDebugUnitTest
+```
+
+Release builds are signed with an upload key kept outside the repository. Point the
+`RUBIX_KEYSTORE_PROPERTIES` environment variable at a `keystore.properties` file with
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run `./gradlew bundleRelease`.
+Without it, the release build is left unsigned. Never commit keys or passwords.
+
+## Compatibility
+
+Android 9.0 (API 28) or newer, phones and tablets, portrait and landscape. Targets Android 16 (API 36).
+
+## Credits
+
+- The idea and the 3×3 come from the [Rubik's Cube Google Doodle](https://doodles.google/doodle/rubiks-cube/) (2014), with its Cuber cube engine. This app turns it into an Android game and adds the timer, more cubes and challenges.
+- [three.js](https://threejs.org/) and [tween.js](https://github.com/tweenjs/tween.js), MIT License, used by the doodle.
+- [Google Sans Flex](https://fonts.google.com/), SIL Open Font License 1.1.
+
+Rubix.io is a fan project. It is not affiliated with or endorsed by Google or Rubik's Brand Ltd.
+Rubik's Cube® is a registered trademark of Rubik's Brand Ltd.
+
+## License
+
+[GNU General Public License v3.0](LICENSE).
+
+## Support and contact
+
+If you enjoy the app, you can support it on [GitHub Sponsors](https://github.com/sponsors/utsanjan) or [Buy Me a Coffee](https://buymeacoffee.com/utsanjan).
+
+Questions or ideas? Open an [issue](https://github.com/utsanjan/Rubix.io/issues), message me on
+[Instagram](https://www.instagram.com/utsanjan/), or check out my [YouTube channel](https://www.youtube.com/DopeSatan).

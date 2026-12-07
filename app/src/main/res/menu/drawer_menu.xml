@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_play">
+        <item android:id="@+id/nav_classic" android:icon="@drawable/ic_shuffle" android:title="@string/nav_classic" />
+        <item android:id="@+id/nav_daily" android:icon="@drawable/ic_today" android:title="@string/nav_daily" />
+    </group>
+    <group android:id="@+id/group_tools">
+        <item android:id="@+id/nav_statistics" android:icon="@drawable/ic_bar_chart" android:title="@string/nav_statistics" />
+        <item android:id="@+id/nav_settings" android:icon="@drawable/ic_settings" android:title="@string/nav_settings" />
+        <item android:id="@+id/nav_how_to_play" android:icon="@drawable/ic_help" android:title="@string/nav_how_to_play" />
+    </group>
+    <group android:id="@+id/group_more">
+        <item android:id="@+id/nav_rate" android:icon="@drawable/ic_star" android:title="@string/nav_rate" />
+        <item android:id="@+id/nav_share" android:icon="@drawable/ic_share" android:title="@string/nav_share" />
+        <item android:id="@+id/nav_privacy" android:icon="@drawable/ic_privacy" android:title="@string/nav_privacy" />
+        <item android:id="@+id/nav_about" android:icon="@drawable/ic_info" android:title="@string/nav_about" />
+    </group>
+</menu>

@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Methods called from the game's JavaScript (MainActivity.GameBridge). The annotation
+# itself must survive too: WebView only exposes methods marked @JavascriptInterface.
+-keepattributes RuntimeVisibleAnnotations
+-keep class com.dopesatan.rubik.io.MainActivity$GameBridge {
+    @android.webkit.JavascriptInterface public <methods>;
+}

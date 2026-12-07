@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Sans Flex (SIL Open Font License, see assets/licenses/GoogleSansFlex-OFL.txt).
+     One variable font file; each weight below is an instance of its 'wght' axis. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font android:font="@font/google_sans_flex_variable" android:fontStyle="normal"
+        android:fontWeight="400" android:fontVariationSettings="'wght' 400" />
+    <font android:font="@font/google_sans_flex_variable" android:fontStyle="normal"
+        android:fontWeight="500" android:fontVariationSettings="'wght' 500" />
+    <font android:font="@font/google_sans_flex_variable" android:fontStyle="normal"
+        android:fontWeight="600" android:fontVariationSettings="'wght' 600" />
+    <font android:font="@font/google_sans_flex_variable" android:fontStyle="normal"
+        android:fontWeight="700" android:fontVariationSettings="'wght' 700" />
+</font-family>

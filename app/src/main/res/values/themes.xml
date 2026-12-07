@@ -1,19 +1,169 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.Tsunami" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="android:windowDisablePreview">true</item>
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">@color/black</item>
-        <item name="android:navigationBarColor">@color/teal_200</item>
-        <!-- Customize your theme here. -->
+<resources>
+    <style name="Base.Theme.Rubik" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+
+        <!-- Google Sans Flex across the whole Material 3 type scale. -->
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Rubik.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Rubik.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Rubik.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Rubik.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Rubik.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Rubik.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Rubik.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Rubik.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Rubik.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Rubik.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Rubik.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Rubik.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Rubik.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Rubik.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Rubik.LabelSmall</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+        <item name="android:colorBackground">@color/md_surface</item>
+        <item name="colorOnBackground">@color/md_on_surface</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/md_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/md_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/md_inverse_primary</item>
+    </style>
+
+    <!-- Section headers in the Cubes & challenges sheet. -->
+    <style name="PuzzleSheetHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:paddingHorizontal">24dp</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Material 3 type scale in Google Sans Flex -->
+    <style name="TextAppearance.Rubik.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.Rubik.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.Rubik.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.Rubik.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.Rubik.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.Rubik.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/google_sans_flex</item>
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <style name="Rubix.SettingsHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Rubix.SettingsSwitch" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+    </style>
+
+    <style name="Theme.Rubik" parent="Base.Theme.Rubik" />
+
+    <!-- System splash screen (Android 12+ style, backported by core-splashscreen). -->
+    <style name="Theme.Rubik.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Rubik</item>
     </style>
 </resources>

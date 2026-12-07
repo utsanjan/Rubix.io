@@ -1,136 +1,334 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF"
     tools:context=".MainActivity">
 
-        <RelativeLayout
-            android:id="@+id/container"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true">
+    <FrameLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/colorSurface">
 
-                <im.delight.android.webview.AdvancedWebView
-                    android:id="@+id/webview"
-                    android:layout_width="350dp"
-                    android:layout_height="500dp"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="60dp"
-                    android:layout_marginBottom="40dp"
-                    android:scrollbars="none"/>
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/tvTimer"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="150px"
-                    android:text="00:00:00"
-                    android:textColor="#292929"
-                    android:textSize="50dp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/tvTimer"
-                    android:layout_centerHorizontal="true">
-
-                <ImageButton
-                    android:id="@+id/btStart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginRight="30dp"
-                    android:layout_toStartOf="@+id/btPause"
-                    android:background="@drawable/button"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_baseline_play_arrow_24"
-                    android:textColor="#F2F2F2" />
-
-                <ImageButton
-                    android:id="@+id/btPause"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:background="@drawable/button"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_baseline_pause_24"
-                    android:textColor="#F2F2F2" />
-
-                <ImageButton
-                    android:id="@+id/btReset"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="30dp"
-                    android:layout_width="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:layout_toEndOf="@+id/btPause"
-                    android:background="@drawable/button"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_baseline_stop_24"
-                    android:textColor="#F2F2F2" />
-
-                </LinearLayout>
-
-        </RelativeLayout>
-
-        <Button
-            android:id="@+id/btShuffle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:background="@drawable/button"
-            android:layout_alignBottom="@+id/container"
-            android:shadowColor="#00FFFFFF"
-            android:layout_margin="25px"
-            android:layout_marginTop="-25px"
-            android:stateListAnimator="@null"
-            android:visibility="gone"
-            android:textColor="#F2F2F2"
-            android:padding="10dp"
-            android:text="Shuffle" />
-
-        <RelativeLayout
+        <!-- Portrait: header, cube, controls stacked. Landscape: side panel + cube
+             (MainActivity rearranges these on rotation). -->
+        <LinearLayout
+            android:id="@+id/content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#FFFFFF"
-            android:id="@+id/overlay_relative">
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp">
 
-                <ImageView
+            <LinearLayout
+                android:id="@+id/sidePanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Top bar -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="200px"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginHorizontal="120dp"
-                    android:src="@drawable/logo"
-                    android:layout_alignTop="@+id/bomb"
-                    android:layout_marginTop="-100dp"/>
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal">
 
-                <pl.droidsonroids.gif.GifImageView
-                    android:id="@+id/bomb"
-                    android:layout_height="120dp"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btMenu"
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/action_open_menu"
+                        app:icon="@drawable/ic_menu"
+                        app:iconTint="?attr/colorOnSurface" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/app_name"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textStyle="bold" />
+
+                    <!-- The current puzzle; opens Cubes & challenges. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btPuzzles"
+                        style="@style/Widget.Material3.Button.TonalButton.Icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:minHeight="40dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="10dp"
+                        android:tooltipText="@string/pz_picker_title"
+                        app:icon="@drawable/ic_arrow_drop_down"
+                        app:iconGravity="end"
+                        app:iconPadding="2dp"
+                        app:iconSize="20dp"
+                        tools:text="3×3" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btUndo"
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/action_undo"
+                        android:enabled="false"
+                        android:tooltipText="@string/action_undo"
+                        app:icon="@drawable/ic_undo" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="?attr/materialCardViewFilledStyle"
                     android:layout_width="match_parent"
-                    android:layout_margin="150px"
-                    android:layout_centerInParent="true"
-                    android:src="@drawable/loading" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+                    app:cardCornerRadius="28dp">
 
-                <ImageView
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="20dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_time"
+                                android:textAppearance="?attr/textAppearanceLabelLarge"
+                                android:textColor="?attr/colorOnSurfaceVariant" />
+
+                            <TextView
+                                android:id="@+id/tvTimer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false"
+                                android:text="@string/timer_zero"
+                                android:textAppearance="?attr/textAppearanceDisplayMedium"
+                                android:textColor="?attr/colorOnSurface" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:gravity="end"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvMovesLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_moves"
+                                android:textAppearance="?attr/textAppearanceLabelLarge"
+                                android:textColor="?attr/colorOnSurfaceVariant" />
+
+                            <TextView
+                                android:id="@+id/tvMoves"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFeatureSettings="tnum"
+                                android:text="0"
+                                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                                android:textColor="?attr/colorPrimary"
+                                tools:ignore="HardcodedText" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Difficulty / scramble of the game in progress. -->
+                    <TextView
+                        android:id="@+id/tvMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="Normal · 26-move scramble" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/gameArea"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <WebView
+                    android:id="@+id/webview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_cube"
+                    android:overScrollMode="never"
+                    android:scrollbars="none" />
+
+                <!-- Over the dimmed cube while paused; a tap anywhere resumes. -->
+                <LinearLayout
+                    android:id="@+id/pausedOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:contentDescription="@string/action_resume"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/fabResume"
+                        style="@style/Widget.Material3.FloatingActionButton.Large.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/action_resume"
+                        app:srcCompat="@drawable/ic_play" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:importantForAccessibility="no"
+                        android:text="@string/paused_tap"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorOnSurface" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Status line and buttons together, so the hint sits next to what it points at. -->
+            <LinearLayout
+                android:id="@+id/controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:text="@string/status_loading"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btPause"
+                    style="@style/Widget.Material3.Button.TonalButton.Icon"
                     android:layout_width="wrap_content"
-                    android:layout_height="100px"
-                    android:layout_marginBottom="20dp"
-                    android:layout_marginHorizontal="80dp"
-                    android:layout_centerHorizontal="true"
-                    android:layout_alignParentBottom="true"
-                    android:src="@drawable/brand"/>
+                    android:layout_height="56dp"
+                    android:enabled="false"
+                    android:text="@string/action_pause"
+                    app:icon="@drawable/ic_pause" />
 
-        </RelativeLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btShuffle"
+                    style="@style/Widget.Material3.Button.Icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="12dp"
+                    android:enabled="false"
+                    android:text="@string/action_new_scramble"
+                    app:icon="@drawable/ic_shuffle" />
+            </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
 
-</RelativeLayout>
+        <!-- Shown while the cube scrambles; hidden when the game reports it is ready. -->
+        <LinearLayout
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/colorSurface"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textAppearance="?attr/textAppearanceDisplaySmall"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold" />
+
+            <!-- 3D cube that keeps shuffling itself while the game loads (drawn in code). -->
+            <com.dopesatan.rubik.io.ScramblingCubeView
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="24dp"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/status_loading"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/brand"
+                android:layout_width="160dp"
+                android:layout_height="20dp"
+                android:layout_marginBottom="32dp"
+                android:contentDescription="@string/cd_brand"
+                android:scaleType="fitCenter"
+                android:src="@drawable/brand"
+                app:tint="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigation"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/drawer_menu" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

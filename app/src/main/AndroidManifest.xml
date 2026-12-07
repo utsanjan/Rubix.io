@@ -1,31 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <application
+        android:name=".RubixApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Tsunami">
-        <meta-data
-            android:name="com.startapp.sdk.APPLICATION_ID"
-            android:value="205723033" />
-        <activity android:name="com.dopesatan.rubik.io.SplashScreenActivity"
-            android:configChanges="orientation"
+        android:theme="@style/Theme.Rubik">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Rubik.Starting" />
+
+        <activity
+            android:name=".StatisticsActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Keeps the old launcher component name so existing home-screen icons keep working. -->
+        <activity-alias
+            android:name=".SplashScreenActivity"
             android:exported="true"
-            android:screenOrientation="portrait">
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-        <activity android:name="com.dopesatan.rubik.io.MainActivity"
-            android:configChanges="orientation"
-            android:screenOrientation="portrait"></activity>
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-5705447777471986~6452898879"/>
+        </activity-alias>
     </application>
 
 </manifest>

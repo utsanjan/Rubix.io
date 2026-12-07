@@ -12,6 +12,99 @@ window.cube = new ERNO.Cube({
   renderer: isIe ? ERNO.renderers.IeCSS3D : null
 });
 cube.hide();
+// Rubix.io: round the cube's eight outer corners (the black plastic), matching the
+// other cube sizes. On each corner cubelet, the face corner that sits on the cube's
+// corner gets a radius, and its sticker's matching corner too.
+// The renderer builds the cubelet elements after this script runs, so wait for them.
+(function roundCubeCorners(tries) {
+  var ROUND = 0.25; // radius, as a share of one cubelet
+  var corners = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'];
+  var pending = 0;
+  // Rounding each face's corner alone leaves the three faces meeting like thin
+  // plates, so the corner is filled with a solid cap: the cubelet cut by a sphere of
+  // radius r*sqrt(2) centred r in from the corner. Each face's rounded corner is
+  // exactly where that sphere meets the face, so faces and cap join without a step,
+  // and from any side the corner's outline is one smooth curve. The cap is drawn as
+  // small black triangles (12 slices around the diagonal, 2 rings deep); the same
+  // shape as the other cube sizes in puzzles.js.
+  function v3(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function unit(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function crossP(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  var CAP = roundCubeCorners.cap || (roundCubeCorners.cap = (function () {
+    var a = unit([1, 1, 1]), e1 = unit([1, -2, 1]), e2 = crossP(a, e1), M = 12, K = 2;
+    function at(theta, phi) {
+      var d = v3(v3([0, 0, 0], a, Math.cos(theta)), v3(v3([0, 0, 0], e1, Math.cos(phi)), e2, Math.sin(phi)), Math.sin(theta));
+      return v3([0, 0, 0], d, Math.SQRT2);
+    }
+    function edge(phi) {
+      var lo = 0, hi = Math.PI / 2;
+      for (var i = 0; i < 40; i++) {
+        var mid = (lo + hi) / 2, p = at(mid, phi);
+        if (Math.max(p[0], p[1], p[2]) > 1) hi = mid; else lo = mid;
+      }
+      return lo;
+    }
+    var tip = at(0, 0), rings = [[], []];
+    for (var k = 0; k < M; k++) {
+      var phi = 2 * Math.PI * k / M, top = edge(phi);
+      rings[0].push(at(top / K, phi));
+      rings[1].push(at(top, phi));
+    }
+    var tris = [];
+    for (var m = 0; m < M; m++) {
+      var n1 = (m + 1) % M;
+      tris.push([tip, rings[0][m], rings[0][n1]]);
+      tris.push([rings[0][m], rings[1][m], rings[1][n1]]);
+      tris.push([rings[0][m], rings[1][n1], rings[0][n1]]);
+    }
+    return tris;
+  })());
+  function fillCorner(el, s, size) {
+    var half = size / 2, r = size * ROUND, L = 64;
+    var c = [half + s[0] * (half - r), half + s[1] * (half - r), s[2] * (half - r)]; // cubelet box coordinates
+    CAP.forEach(function (t) {
+      var P = t.map(function (p) { return [c[0] + s[0] * p[0] * r, c[1] + s[1] * p[1] * r, c[2] + s[2] * p[2] * r]; });
+      var g = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3, (P[0][2] + P[1][2] + P[2][2]) / 3];
+      P = P.map(function (p) { return v3(p, unit(v3(p, g, -1)), 0.6); }); // overlap neighbours by 0.6px
+      var U = v3([0, 0, 0], v3(P[1], P[0], -1), -1 / L), V = v3([0, 0, 0], v3(P[2], P[0], -1), -1 / L);
+      var n = unit(crossP(U, V)), T = v3(v3(P[1], P[2], 1), P[0], -1);
+      // A CSS border triangle: its black half (0,L) (L,L) (L,0) lands on P1, P0, P2.
+      var d = document.createElement('div');
+      d.className = 'cornerCap';
+      d.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;border-style:solid;' +
+          'border-color:transparent transparent #000 transparent;border-width:0 0 ' + L + 'px ' + L + 'px;' +
+          'transform:matrix3d(' + [U[0], U[1], U[2], 0, V[0], V[1], V[2], 0, n[0], n[1], n[2], 0, T[0], T[1], T[2], 1]
+              .map(function (v) { return +v.toFixed(5); }).join(',') + ')';
+      el.appendChild(d);
+    });
+  }
+  cube.cubelets.forEach(function (cubelet) {
+    var ax = cubelet.addressX, ay = cubelet.addressY, az = cubelet.addressZ;
+    if (Math.abs(ax) + Math.abs(ay) + Math.abs(az) !== 3) return; // corner cubelets only
+    var el = cube.domElement.querySelector('.cubeletId-' + cubelet.id);
+    var faces = el ? el.querySelectorAll('.face.faceExtroverted') : [];
+    if (faces.length < 3) { pending++; return; }
+    if (el.getAttribute('data-rounded')) return;
+    el.setAttribute('data-rounded', '1');
+    for (var i = 0; i < faces.length; i++) {
+      var face = faces[i], m = new DOMMatrix(face.style.transform || 'none');
+      var size = parseFloat(getComputedStyle(face).width) || 120;
+      var half = size / 2, best = null, bestDot = -Infinity;
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c, k) {
+        var p = m.transformPoint(new DOMPoint(c[0] * half, c[1] * half, 0));
+        // Cubelets are drawn with scale3d(1, -1, 1): flip y back to the cube's own axes.
+        var d = p.x * ax - p.y * ay + p.z * az;
+        if (d > bestDot) { bestDot = d; best = corners[k]; }
+      });
+      var r = size * ROUND;
+      face.style['border' + best + 'Radius'] = r + 'px';
+      var sticker = face.querySelector('.sticker');
+      if (sticker) sticker.style['border' + best + 'Radius'] = Math.max(size * 0.1, r - size * 0.05) + 'px';
+    }
+    fillCorner(el, [ax, -ay, az], size); // CSS y points down
+  });
+  if (pending && tries < 600) requestAnimationFrame(function () { roundCubeCorners(tries + 1); });
+})(0);
 var container = document.getElementById('container');
 container.appendChild(cube.domElement);
 if (isMobile) {
@@ -200,7 +293,12 @@ function startInteractiveCube() {
     if (moveCounter) {
       moveCounter.innerText = moveCounter.textContent = cube.moveCounter;
     }
-    postParentMessage({'moves': cube.moveCounter});
+    var twist = e.detail && e.detail.twist;
+    if (twist) {
+      if (cube.undoing) userMoves.pop();
+      else userMoves.push(twist.command + ':' + (twist.degrees === undefined ? 90 : twist.degrees));
+    }
+    postParentMessage({'moves': cube.moveCounter, 'history': userMoves.join(' ')});
     if (cube.isSolved()) {
       setTimeout(function() {
         cube.hideInvisibleFaces = false;
@@ -210,7 +308,8 @@ function startInteractiveCube() {
         }
         if (!sentCertificate) {
           sentCertificate = true;
-          doCertificate();
+          // Inside the app, the native "Cube solved" dialog replaces the certificate.
+          if (!window.RubikApp) doCertificate();
           postParentMessage({'certificate': 1});
         }
       }, 1000);
@@ -255,13 +354,77 @@ window.addEventListener('message', function(e) {
     solveCube();
   }
 });
+// The player's own moves since the scramble, e.g. ['R:90', 'u:90'].
+var userMoves = [];
+window.rubikUndo = function() {
+  if (userMoves.length > 0 && cube.mouseControlsEnabled) cube.undo();
+};
+window.rubikRestore = function(history) {
+  if (!history) return;
+  var duration = cube.twistDuration;
+  cube.twistDuration = 0;
+  history.split(' ').forEach(function(token) {
+    var parts = token.split(':');
+    cube.twist(new ERNO.Twist(parts[0], parseFloat(parts[1])));
+  });
+  setTimeout(function() { cube.twistDuration = duration; }, 400);
+};
 function postParentMessage(data) {
   data['session'] = dataStore['session'];
+  // Forward game events (ready, moves, solved) to the Android app.
+  if (window.RubikApp) {
+    try {
+      window.RubikApp.postMessage(JSON.stringify(data));
+    } catch (e) {
+      // Never let a bridge problem stop the game itself.
+    }
+    return;
+  }
   window.parent && window.parent.postMessage(data, dataStore['origin'] || '*');
 }
 function startScrambleAnimation() {
   postParentMessage({'transition': 1});
   cube.show();
+}
+// Settings from the Android app: scramble length (difficulty) and seed (the daily
+// challenge uses the date as seed, so everyone gets the same scramble that day).
+function appConfig() {
+  try {
+    if (window.RubikApp) return JSON.parse(window.RubikApp.getConfig());
+  } catch (e) {}
+  return {};
+}
+// Small seeded random number generator (mulberry32).
+function seededRandom(seed) {
+  var a = seed >>> 0;
+  return function() {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// Builds a new random scramble each time (uppercase = clockwise,
+// lowercase = counter-clockwise). Never turns the same face twice in a row,
+// and never turns the same axis three times in a row (e.g. R L R), so no
+// moves cancel each other out.
+function randomScramble(length, seed) {
+  var random = seed ? seededRandom(seed) : Math.random;
+  var faces = 'UDLRFB';
+  var axisOf = {U: 0, D: 0, L: 1, R: 1, F: 2, B: 2};
+  var moves = [];
+  while (moves.length < length) {
+    var face = faces.charAt(Math.floor(random() * faces.length));
+    var n = moves.length;
+    var last = n > 0 ? moves[n - 1].toUpperCase() : null;
+    var beforeLast = n > 1 ? moves[n - 2].toUpperCase() : null;
+    if (face === last) continue;
+    if (last && beforeLast && axisOf[face] === axisOf[last] &&
+        axisOf[last] === axisOf[beforeLast]) continue;
+    moves.push(random() < 0.5 ? face : face.toLowerCase());
+  }
+  return moves.join('');
 }
 function scrambleCube() {
   new TWEEN.Tween(cube.position)
@@ -281,7 +444,8 @@ function scrambleCube() {
   .easing(TWEEN.Easing.Quartic.InOut)
   .start(cube.time);
   cube.twistDuration = 120;
-  var WCA_SCRAMBLE_SHORT = 'ddurrdllrBffDUbffdurfdUbll';
+  var config = appConfig();
+  var WCA_SCRAMBLE_SHORT = randomScramble(config.length || 26, config.seed || 0);
   cube.twistCountDown =
       WCA_SCRAMBLE_SHORT.length + cube.twistQueue.history.length;
   cube.twist(WCA_SCRAMBLE_SHORT);

@@ -1,3 +1,163 @@
 <resources>
-    <string name="app_name">Rubik.io</string>
+    <string name="app_name">Rubix.io</string>
+    <string name="play_store_url">https://play.google.com/store/apps/details?id=com.dopesatan.rubik.io</string>
+    <string name="privacy_policy_url">https://github.com/utsanjan/Rubix.io/blob/master/PRIVACY.md</string>
+
+    <!-- Game screen -->
+    <string name="label_time">Time</string>
+    <string name="label_moves">Moves</string>
+    <string name="timer_zero">0:00.00</string>
+    <string name="status_loading">Scrambling the cube…</string>
+    <string name="status_ready">Make your first move to start the timer</string>
+    <string name="status_inspecting">Inspect the cube · timer starts on your first move</string>
+    <string name="status_running">Solving…</string>
+    <string name="status_paused">Paused</string>
+    <string name="paused_tap">Tap to resume</string>
+    <string name="status_solved">Solved! Tap New scramble to play again</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_new_scramble">New scramble</string>
+    <string name="action_undo">Undo last move</string>
+    <string name="action_open_menu">Open menu</string>
+    <string name="action_close">Close</string>
+    <string name="action_share">Share</string>
+    <string name="cd_cube">Rubik\'s cube puzzle. Swipe on the cube to twist it, swipe around it to turn it.</string>
+    <string name="cd_brand">DynaSage</string>
+    <string name="cd_timer">Time %1$s</string>
+
+    <!-- Modes -->
+    <string name="mode_daily">Daily challenge · %1$s</string>
+    <string name="mode_label_easy">Easy</string>
+    <string name="mode_label_normal">Normal</string>
+    <string name="mode_label_hard">Hard</string>
+    <string name="mode_label_daily">Daily %1$s</string>
+    <string name="mode_puzzle">%1$s · %2$s</string>
+    <string name="mode_scramble">%1$s · %2$d-move scramble</string>
+    <string name="cd_puzzle_button">%1$s. Change cube or challenge</string>
+    <string name="mode_attack_label">Timed attack · 3 minutes</string>
+    <string name="label_solved">Solved</string>
+    <string name="status_attack_over">Time\'s up!</string>
+    <string name="attack_over_title">Time\'s up!</string>
+    <string name="attack_best">That\'s a new personal best!</string>
+    <string name="action_play_again">Play again</string>
+    <plurals name="attack_result">
+        <item quantity="one">You solved %1$d cube in 3 minutes.</item>
+        <item quantity="other">You solved %1$d cubes in 3 minutes.</item>
+    </plurals>
+    <plurals name="share_attack">
+        <item quantity="one">I solved %1$d cube in a 3-minute timed attack on Rubix.io! Can you beat it?\n%2$s</item>
+        <item quantity="other">I solved %1$d cubes in a 3-minute timed attack on Rubix.io! Can you beat it?\n%2$s</item>
+    </plurals>
+
+    <!-- Puzzles -->
+    <string name="pz_picker_title">Cubes &amp; challenges</string>
+    <string name="pz_group_cubes">Cubes</string>
+    <string name="pz_group_challenges">3×3 challenges</string>
+    <string name="pz_cube2">2×2 Pocket cube</string>
+    <string name="pz_cube2_short">2×2</string>
+    <string name="pz_cube3_short">3×3</string>
+    <string name="pz_cube4_short">4×4</string>
+    <string name="pz_cube5_short">5×5</string>
+    <string name="pz_cube6_short">6×6</string>
+    <string name="pz_cube7_short">7×7</string>
+    <string name="pz_daily_short">Daily</string>
+    <string name="pz_daily_desc">Same scramble for everyone, every day.</string>
+    <string name="pz_cube2_desc">Corners only. Quick to learn, quick to solve.</string>
+    <string name="pz_cube3">3×3 Classic</string>
+    <string name="pz_cube3_desc">The original 2014 doodle cube.</string>
+    <string name="pz_cube4">4×4 Revenge</string>
+    <string name="pz_cube4_desc">No fixed centres, and watch out for parity.</string>
+    <string name="pz_cube5">5×5 Professor</string>
+    <string name="pz_cube5_desc">Pair up the edges, then solve it like a 3×3.</string>
+    <string name="pz_cube6">6×6 V-Cube</string>
+    <string name="pz_cube6_desc">Big cube. Patience required.</string>
+    <string name="pz_cube7">7×7 V-Cube</string>
+    <string name="pz_cube7_desc">The biggest one here.</string>
+    <string name="pz_blind">Blindfold</string>
+    <string name="pz_blind_desc">Study the cube. After your first move every sticker turns grey.</string>
+    <string name="pz_oneface">One face</string>
+    <string name="pz_oneface_desc">Beginner goal: make any one face a single colour.</string>
+    <string name="pz_fmc">Fewest moves</string>
+    <string name="pz_fmc_desc">Take your time. Your score is the number of moves.</string>
+    <string name="pz_attack">Timed attack</string>
+    <string name="pz_attack_desc">Solve as many easy scrambles as you can in 3 minutes.</string>
+
+    <!-- Statistics per puzzle -->
+    <string name="stats_puzzle">Puzzle</string>
+    <string name="stats_fewest">Fewest moves</string>
+    <string name="stats_mean_moves">Mean moves</string>
+    <string name="stats_most_solved">Most solved</string>
+    <string name="stats_rounds">Rounds</string>
+    <string name="stats_attack_row">%1$d solved in 3:00</string>
+
+    <!-- Solved -->
+    <string name="solved_title">Cube solved!</string>
+    <string name="solved_message">You solved it in %1$s with %2$d moves.</string>
+    <string name="solved_message_best">You solved it in %1$s with %2$d moves.\n\nThat\'s a new personal best!</string>
+    <string name="share_result">I solved the cube in %1$s with %2$d moves (%3$s) on Rubix.io! Can you beat it?\n%4$s</string>
+    <string name="share_app">Try Rubix.io, a minimal 3D Rubik\'s cube game with a speed timer:\n%1$s</string>
+    <string name="share_chooser">Share with</string>
+
+    <!-- Navigation drawer -->
+    <string name="nav_classic">New game</string>
+        <string name="nav_daily">Daily challenge</string>
+    <string name="nav_statistics">Statistics</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_how_to_play">How to play</string>
+    <string name="nav_rate">Rate the app</string>
+    <string name="nav_share">Share the app</string>
+    <string name="nav_privacy">Privacy policy</string>
+    <string name="nav_about">About</string>
+    <string name="nav_header_subtitle">Minimal 3D cube with a speed timer</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_title_1">Twist the layers</string>
+    <string name="tutorial_text_1">Swipe across the cube to turn a row or a column.</string>
+    <string name="tutorial_title_2">Look around</string>
+    <string name="tutorial_text_2">Swipe on the empty space around the cube to turn the whole cube and see its other sides.</string>
+    <string name="tutorial_title_3">Beat the clock</string>
+    <string name="tutorial_text_3">The timer starts with your first move and stops when every side shows one colour. Open the menu for the daily challenge, your statistics and settings.</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_done">Let\'s play</string>
+    <string name="tutorial_skip">Skip</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_best">Best</string>
+    <string name="stats_ao5">Average of 5</string>
+    <string name="stats_ao12">Average of 12</string>
+    <string name="stats_mean">Mean</string>
+    <string name="stats_solves">Solves</string>
+    <string name="stats_none">–</string>
+    <string name="stats_history">History</string>
+    <string name="stats_empty">No solves yet. Solve the cube and your times will show up here.</string>
+    <string name="stats_row">%1$s · %2$d moves</string>
+    <string name="stats_clear">Clear history</string>
+    <string name="stats_clear_title">Clear all solves?</string>
+    <string name="stats_clear_message">This deletes your times and statistics from this device. It can\'t be undone.</string>
+    <string name="stats_clear_confirm">Clear</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_difficulty">Difficulty</string>
+    <string name="settings_difficulty_hint">Number of moves in a new scramble. Applies to your next game.</string>
+    <string name="settings_gameplay">Gameplay</string>
+    <string name="settings_inspection">Inspection time</string>
+    <string name="settings_inspection_hint">15 seconds to study the cube before the timer starts</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="settings_haptics">Vibrate on each move</string>
+    <string name="settings_sound">Twist sound</string>
+
+    <!-- Privacy & about -->
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_text">Rubix.io does not collect, store or share any personal data.\n\n• The app works fully offline and has no internet permission.\n• There are no ads, no analytics and no accounts.\n• Your settings and solve times are stored only on your device. Uninstalling the app or clearing its data deletes them.\n• The optional rating prompt is shown by Google Play; see Google\'s privacy policy for how Google Play handles it.\n\nQuestions? Open an issue at github.com/utsanjan/Rubix.io.</string>
+    <string name="privacy_open_online">Open online</string>
+    <string name="about_title">About Rubix.io</string>
+    <string name="about_text">Version %1$s\n\nA minimal 3D cube game with a speed timer, made by DynaSage.\n\nOpen-source components:\n• Google Sans Flex, SIL Open Font License 1.1\n• three.js, MIT License\n• tween.js, MIT License\n• Cuber cube engine (3×3 Classic)\n\nInspired by the 2014 Rubik\'s Cube doodle. The other cube sizes are drawn the same way, in the doodle\'s style.</string>
 </resources>

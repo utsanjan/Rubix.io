@@ -1,10 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 color scheme (light), built around the brand blue #4578E3.
+     On Android 12+ the wallpaper-based dynamic colors are used instead. -->
 <resources>
-    <color name="purple_200">#FFF</color>
-    <color name="purple_500">#FFF</color>
-    <color name="purple_700">#FFF</color>
-    <color name="teal_200">#FFF</color>
-    <color name="teal_700">#FFF</color>
-    <color name="black">#FFF</color>
-    <color name="white">#FFF</color>
+    <color name="md_primary">#3A5BA9</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#D9E2FF</color>
+    <color name="md_on_primary_container">#001946</color>
+    <color name="md_secondary">#575E71</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#DCE2F9</color>
+    <color name="md_on_secondary_container">#141B2C</color>
+    <color name="md_tertiary">#725572</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#FCD7FA</color>
+    <color name="md_on_tertiary_container">#2A132C</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+    <color name="md_surface">#FAF8FF</color>
+    <color name="md_on_surface">#1A1B21</color>
+    <color name="md_surface_variant">#E1E2EC</color>
+    <color name="md_on_surface_variant">#44464F</color>
+    <color name="md_outline">#757780</color>
+    <color name="md_outline_variant">#C5C6D0</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F4F3FA</color>
+    <color name="md_surface_container">#EEEDF4</color>
+    <color name="md_surface_container_high">#E8E7EF</color>
+    <color name="md_surface_container_highest">#E3E2E9</color>
+    <color name="md_inverse_surface">#2F3036</color>
+    <color name="md_inverse_on_surface">#F1F0F7</color>
+    <color name="md_inverse_primary">#B1C5FF</color>
+
+    <color name="splash_background">#FAF8FF</color>
 </resources>

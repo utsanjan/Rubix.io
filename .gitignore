@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Signing keys and passwords must never be committed
+*.jks
+*.keystore
+keystore.properties
+*.pem

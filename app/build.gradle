@@ -2,53 +2,69 @@ plugins {
     id 'com.android.application'
 }
 
+// Release signing: the upload key lives outside the repo. Path can be overridden with
+// the RUBIX_KEYSTORE_PROPERTIES environment variable. Never commit keys or passwords.
+def keystorePropsFile = file(System.getenv('RUBIX_KEYSTORE_PROPERTIES')
+        ?: "${System.getProperty('user.home')}/AndroidKeys/Rubix.io/keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
 android {
-    compileSdkVersion 33
-    buildToolsVersion "30.0.3"
+    namespace 'com.dopesatan.rubik.io'
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.dopesatan.rubik.io"
-        minSdkVersion 28
-        targetSdkVersion 33
-        versionCode 2
-        versionName "1.2.2"
-        vectorDrawables.useSupportLibrary = true
+        minSdk 28
+        targetSdk 36
+        versionCode 3
+        versionName "1.3.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // The app is English only: drop the libraries' translations (~80 languages) from the APK.
+    androidResources {
+        localeFilters += ["en"]
+    }
+
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            upload {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.upload
+            }
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
-    namespace 'com.dopesatan.rubik.io'
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.9.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.lifecycle:lifecycle-process:2.6.1'
-    testImplementation 'junit:junit:'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
-    implementation 'com.github.delight-im:Android-AdvancedWebView:v3.2.1'
-    implementation "com.google.android.gms:play-services-games-v2:17.0.0"
-    implementation 'gr.pantrif:easy-android-splash-screen:0.0.1'
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.22'
-    implementation 'com.arsvechkarev:timerx:2.3.2'
-    implementation 'com.github.clans:fab:1.6.4'
-    constraints {
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
-            because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
-        }
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0") {
-            because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
-        }
-    }
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
+    implementation 'com.google.android.play:review:2.0.2'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }
