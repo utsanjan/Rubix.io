@@ -1,26 +1,22 @@
 <h1 align="center">
   <a href="https://github.com/utsanjan/Rubix.io">
-    <img src="docs/icon.png" alt="Rubix.io" width="128">
+    <img src="https://lh3.googleusercontent.com/-PvHGr9rLu8o/YMRbRFUtMzI/AAAAAAAAiBw/KYMXz2gepkggi2Jcy0EvHBkoD2KI8_hIACLcBGAsYHQ/w200-h200/icon.png" alt="Rubix.io" width="128">
   </a>
   <br>
   Rubix.io
 </h1>
 
 <p align="center">
-  A minimal 3D cube game with a speed timer for Android, built around the 2014 Rubik's Cu
-
-<p align="center">be Google Doodle.
-</p>
-  <a href="https://play.google.com/store/apps/details?id=com.dopesatan.rubik.io">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220">
-  </a>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Android-9.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 9.0+">
   <img src="https://img.shields.io/badge/offline-100%25-blue" alt="Works offline">
   <img src="https://img.shields.io/badge/ads-none-brightgreen" alt="No ads">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/utsanjan/Rubix.io" alt="License: GPL-3.0"></a>
+</p>
+<p align="center">
+  A minimal 3D cube game with a speed timer for Android<br>
+  <a href="https://play.google.com/store/apps/details?id=com.dopesatan.rubik.io">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220">
+  </a>
 </p>
 
 <p align="center">
