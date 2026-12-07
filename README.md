@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/play-3x3.webp" width="180" alt="Solving the 3×3">
-  <img src="docs/screenshots/cubes-and-challenges.webp" width="180" alt="Cubes and challenges">
-  <img src="docs/screenshots/play-2x2.webp" width="180" alt="2×2 cube">
-  <img src="docs/screenshots/dark-7x7.webp" width="180" alt="7×7 cube in dark mode">
-  <img src="docs/screenshots/menu-dark.webp" width="180" alt="Menu in dark mode">
+  <img src="docs/screenshots/play-3x3.webp" width="120" alt="Solving the 3×3">
+  <img src="docs/screenshots/cubes-and-challenges.webp" width="120" alt="Cubes and challenges">
+  <img src="docs/screenshots/play-2x2.webp" width="120" alt="2×2 cube">
+  <img src="docs/screenshots/dark-7x7.webp" width="120" alt="7×7 cube in dark mode">
+  <img src="docs/screenshots/menu-dark.webp" width="120" alt="Menu in dark mode">
 </p>
 
 ## Features
