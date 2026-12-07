@@ -49,9 +49,11 @@ public final class GameStore {
     }
 
     private final SharedPreferences prefs;
+    private final Context app;
 
     public GameStore(Context context) {
-        prefs = context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        app = context.getApplicationContext();
+        prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     // ---------------------------------------------------------------- settings
@@ -81,7 +83,7 @@ public final class GameStore {
     public String getPuzzle() { return prefs.getString(KEY_PUZZLE, Puzzles.CLASSIC); }
     public void setPuzzle(String id) { prefs.edit().putString(KEY_PUZZLE, id).apply(); }
 
-    public int getTheme() { return prefs.getInt(KEY_THEME, THEME_SYSTEM); }
+    public int getTheme() { return prefs.getInt(KEY_THEME, THEME_LIGHT); } // light unless the player picks another
     public void setTheme(int theme) { prefs.edit().putInt(KEY_THEME, theme).apply(); }
 
     /** Applies the saved theme choice to the whole app. */
@@ -91,6 +93,14 @@ public final class GameStore {
                 t == THEME_LIGHT ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
                 : t == THEME_DARK ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
                 : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        // Android 12+: tell the system too, so the launch splash screen (drawn before the
+        // app runs) already uses the chosen theme instead of the phone's.
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            android.app.UiModeManager ui = app.getSystemService(android.app.UiModeManager.class);
+            if (ui != null) ui.setApplicationNightMode(t == THEME_LIGHT ? android.app.UiModeManager.MODE_NIGHT_NO
+                    : t == THEME_DARK ? android.app.UiModeManager.MODE_NIGHT_YES
+                    : android.app.UiModeManager.MODE_NIGHT_AUTO);
+        }
     }
 
     /** The unfinished game as JSON, or null. */
