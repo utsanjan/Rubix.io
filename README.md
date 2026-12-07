@@ -24,11 +24,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/promo-play-3x3.webp" width="120" height="240" alt="Solving the 3×3">
-  <img src="docs/screenshots/promo-cubes-and-challenges.webp" width="120" height="240" alt="Cubes and challenges">
-  <img src="docs/screenshots/promo-play-2x2.webp" width="120" height="240" alt="2×2 cube">
-  <img src="docs/screenshots/promo-dark-7x7.webp" width="120" height="240" alt="7×7 cube in dark mode">
-  <img src="docs/screenshots/promo-menu-dark.webp" width="120" height="240" alt="Menu in dark mode">
+  <img src="docs/screenshots/slide-1.webp" width="120" height="213" alt="The classic doodle cube">
+  <img src="docs/screenshots/slide-2.webp" width="120" height="213" alt="A timer that keeps up">
+  <img src="docs/screenshots/slide-3.webp" width="120" height="213" alt="Six cubes, five challenges">
+  <img src="docs/screenshots/slide-4.webp" width="120" height="213" alt="Statistics">
+  <img src="docs/screenshots/slide-5.webp" width="120" height="213" alt="Daily challenge">
+  <img src="docs/screenshots/slide-6.webp" width="120" height="213" alt="Light and dark themes">
 </p>
 
 ## Features
