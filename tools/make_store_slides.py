@@ -227,15 +227,23 @@ def main(raw):
     fg = Image.new('RGB', (1024, 500), TONES[0])
     blob(fg, 800, 250, 260, shade(TONES[0], 0.92), 9, 0.07, 0.2)
     blob(fg, 90, 470, 70, shade(TONES[0], 0.88), 4, 0.12, 0.4)
-    cube = hero.resize((round(420 * hero.width / hero.height), 420), Image.LANCZOS)
-    fg.paste(cube, (790 - cube.width // 2, 250 - cube.height // 2), cube)
+    cube = hero.resize((round(380 * hero.width / hero.height), 380), Image.LANCZOS)
+    # Centre the cube itself, not its soft shadow: measure only the solid pixels.
+    l, t, r, b = cube.split()[3].point(lambda v: 255 if v > 200 else 0).getbbox()
+    fg.paste(cube, (790 - (l + r) // 2, 250 - (t + b) // 2), cube)
     icon = Image.open(os.path.join(ROOT, 'docs/icon.png')).convert('RGBA').resize((96, 96), Image.LANCZOS)
     icon = rounded(icon, 24)
     fg.paste(icon, (70, 120), icon)
     d = ImageDraw.Draw(fg)
     d.text((70, 236), 'Rubix.io', font=font(80, 700), fill=ON_PRIMARY_CONTAINER)
-    d.text((72, 336), 'The classic doodle cube,', font=font(34, 400), fill=ON_SURFACE_VARIANT)
-    d.text((72, 380), 'with a speed timer.', font=font(34, 400), fill=ON_SURFACE_VARIANT)
+    # The tagline spans exactly the width of the title's ink.
+    tl, _, tr, tb = d.textbbox((70, 236), 'Rubix.io', font=font(80, 700))
+    tagline, size = 'The classic doodle cube, with a speed timer.', 40.0
+    while d.textlength(tagline, font=font(size, 400)) > tr - tl:
+        size -= 0.25
+    # 10px of clear space between the title's ink and the tagline's ink.
+    ox, oy, _, _ = d.textbbox((0, 0), tagline, font=font(size, 400))
+    d.text((tl - ox, tb + 10 - oy), tagline, font=font(size, 400), fill=ON_SURFACE_VARIANT)
     fg.save(os.path.join(STORE, 'feature-graphic.png'), optimize=True)
 
 
