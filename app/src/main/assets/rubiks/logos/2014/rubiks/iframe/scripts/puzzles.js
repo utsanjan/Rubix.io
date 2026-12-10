@@ -423,10 +423,15 @@
     return el;
   }
 
-  // Radius of the cube's outer corners, in cubies: a fifth of a cubie on a 3x3, the
-  // same share of the whole cube on other sizes (at most 0.36 of a cubie).
   var cubeHalf = puzzle.radius / Math.sqrt(3);
-  var cornerRadius = Math.min(0.36, 0.2 * (2 * cubeHalf) / 3);
+  // Sticker inset, in cubies: the black plastic around each sticker. The doodle's 0.05
+  // (6px of a 120px cubie) on 2x2 and 3x3; on bigger cubes, drawn at the same size on
+  // screen, it grows with sqrt(size / 3) so the plastic thins out gently instead of in
+  // step with the cubie (7x7: 0.076 of a cubie, 1.1% of the cube, against 0.7%).
+  var GAP = 0.05 * Math.max(1, Math.sqrt(2 * cubeHalf / 3));
+  // Radius of the cube's outer corners: a sticker's corner radius (0.1) plus the inset,
+  // so a corner sticker's outer corner curves like its other three.
+  var cornerRadius = 0.1 + GAP;
   function isCubeCorner(q) {
     return Math.abs(Math.abs(q[0]) - cubeHalf) < 1e-6 && Math.abs(Math.abs(q[1]) - cubeHalf) < 1e-6 &&
         Math.abs(Math.abs(q[2]) - cubeHalf) < 1e-6;
@@ -513,7 +518,7 @@
           outer.forEach(function (q) {
             face.style['border' + face.cornerOf(q) + 'Radius'] = (SCALE * cornerRadius) + 'px';
           });
-          var gap = 0.05; // the doodle's sticker inset: 6px of a 120px cubie
+          var gap = GAP;
           var ip = inset(f.pts, f.n, gap);
           if (ip) {
             var sticker = polygonEl(ip, f.n, 'pz-sticker', f.color);

@@ -17,7 +17,9 @@ cube.hide();
 // corner gets a radius, and its sticker's matching corner too.
 // The renderer builds the cubelet elements after this script runs, so wait for them.
 (function roundCubeCorners(tries) {
-  var ROUND = 0.2; // radius, as a share of one cubelet
+  // Radius, as a share of one cubelet: the sticker's own corner radius (0.1) plus its
+  // inset (0.05), so a corner sticker's outer corner is rounded like its other three.
+  var ROUND = 0.15;
   var corners = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'];
   var pending = 0;
   // Rounding each face's corner alone leaves the three faces meeting like thin
