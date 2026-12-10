@@ -423,10 +423,10 @@
     return el;
   }
 
-  // Radius of the cube's outer corners, in cubies: about a quarter of a cubie on a
-  // 3x3, the same share of the whole cube on other sizes (at most half a cubie).
+  // Radius of the cube's outer corners, in cubies: a fifth of a cubie on a 3x3, the
+  // same share of the whole cube on other sizes (at most 0.36 of a cubie).
   var cubeHalf = puzzle.radius / Math.sqrt(3);
-  var cornerRadius = Math.min(0.45, 0.25 * (2 * cubeHalf) / 3);
+  var cornerRadius = Math.min(0.36, 0.2 * (2 * cubeHalf) / 3);
   function isCubeCorner(q) {
     return Math.abs(Math.abs(q[0]) - cubeHalf) < 1e-6 && Math.abs(Math.abs(q[1]) - cubeHalf) < 1e-6 &&
         Math.abs(Math.abs(q[2]) - cubeHalf) < 1e-6;
@@ -439,9 +439,11 @@
   // corner is exactly where that sphere meets the face, so faces and cap join without
   // a step, and from any side the corner's outline is one smooth curve.
   // CAP is that cap for the (+,+,+) corner with r = 1, centred at the origin, as
-  // small flat triangles: 12 slices around the cube's diagonal, 2 rings deep.
+  // small flat triangles: 12 slices around the cube's diagonal, 1 ring deep. Each triangle is its
+  // own 3D layer for the browser to sort every frame; 36 per corner (2 rings) dropped phones far
+  // below 60 fps, 12 keeps 60. Fewer slices show as a point on the bottom corner's outline.
   var CAP = (function () {
-    var a = norm([1, 1, 1]), e1 = norm([1, -2, 1]), e2 = cross(a, e1), R = Math.SQRT2, M = 12, K = 2;
+    var a = norm([1, 1, 1]), e1 = norm([1, -2, 1]), e2 = cross(a, e1), R = Math.SQRT2, M = 12, K = 1;
     function at(theta, phi) {
       return mul(add(mul(a, Math.cos(theta)), mul(add(mul(e1, Math.cos(phi)), mul(e2, Math.sin(phi))), Math.sin(theta))), R);
     }
@@ -528,6 +530,10 @@
             el.appendChild(sticker);
           }
         }
+        if (!f.color) {
+          face.classList.add('pz-inner');
+          (p.inner = p.inner || []).push({el: face, n: f.n, c: f.center});
+        }
         el.appendChild(face);
       });
       var corners = {};
@@ -546,6 +552,34 @@
   }
 
   function placeAll() { pieces.forEach(function (p) { placePiece(p); }); }
+
+  /*
+   * Inner faces, the black sides where two pieces touch, are hidden while the puzzle is
+   * still: nothing can see them, and on a 7x7 they are over a thousand 3D layers that the
+   * browser would sort every frame. A turning layer opens a gap only around itself, so for
+   * the turn we show the inner faces of the turning pieces and of the layers either side
+   * of it (big cubes have no core pieces, so a middle layer is a hollow ring that needs its
+   * inward sides too).
+   */
+  var openFaces = [];
+  function openCut(mv) {
+    closeCut();
+    if (mv.whole) return;
+    // One layer's thickness (outer layers run to the cube's surface, cubeHalf).
+    var near = Math.min(mv.hi, cubeHalf) - Math.max(mv.lo, -cubeHalf);
+    pieces.forEach(function (p) {
+      var s = dot(mv.axis, centerOf(p));
+      if (s < mv.lo - near || s > mv.hi + near) return;
+      (p.inner || []).forEach(function (f) {
+        f.el.classList.add('pz-open');
+        openFaces.push(f.el);
+      });
+    });
+  }
+  function closeCut() {
+    openFaces.forEach(function (el) { el.classList.remove('pz-open'); });
+    openFaces = [];
+  }
 
   /**
    * The doodle's shadow (doodle2.css .shadow): a 120px black square with a 100px blur
@@ -566,13 +600,24 @@
   }
 
   var fit = 1, viewW = 0, viewH = 0;
+  // Pinch zoom (1x to 3x) and the pan that goes with it, in screen pixels.
+  var zoom = 1, panX = 0, panY = 0, MAX_ZOOM = 3;
   function layout() {
     var w = container.clientWidth || window.innerWidth, h = container.clientHeight || window.innerHeight;
     viewW = w; viewH = h;
     // Sized to match the doodle's 3x3 on the same screen.
     fit = Math.min(w, h) / (2 * 130 * 1.18) * 0.93;
-    scene.style.transform = 'translate(' + (w / 2) + 'px,' + (h / 2) + 'px) scale(' + fit.toFixed(4) + ')';
     root.style.transform = css(view);
+    placeScene();
+  }
+
+  function placeScene() {
+    // Keep the cube on screen: at 1x it cannot move, zoomed in it can pan by the extra size.
+    var mx = viewW * (zoom - 1) / 2, my = viewH * (zoom - 1) / 2;
+    panX = Math.max(-mx, Math.min(mx, panX));
+    panY = Math.max(-my, Math.min(my, panY));
+    scene.style.transform = 'translate(' + (viewW / 2 + panX) + 'px,' + (viewH / 2 + panY) + 'px) scale(' +
+        (fit * zoom).toFixed(4) + ')';
   }
 
   function setBlind(on) {
@@ -594,6 +639,7 @@
       return;
     }
     var start = null, total = mv.step * turns;
+    openCut(mv);
     function frame(ts) {
       if (start === null) start = ts;
       var t = Math.min(1, (ts - start) / duration);
@@ -604,6 +650,7 @@
       } else {
         apply(moveIndex, turns);
         members.forEach(function (p) { placePiece(p); });
+        closeCut();
         done();
       }
     }
@@ -686,7 +733,7 @@
   function project(p) {
     var v = mvec(view, mul(p, SCALE));
     var k = PERSPECTIVE / (PERSPECTIVE - v[2]);
-    return [viewW / 2 + fit * v[0] * k, viewH / 2 - fit * v[1] * k, v[2]];
+    return [viewW / 2 + panX + fit * zoom * v[0] * k, viewH / 2 + panY - fit * zoom * v[1] * k, v[2]];
   }
 
   function inside(pt, poly) {
@@ -770,8 +817,8 @@
     var left = faces[0], right = faces[faces.length - 1];
     if (Math.abs(d[0]) >= Math.abs(d[1])) {
       axis = [0, 1, 0];
-      point = mul(x < viewW / 2 ? left : right, h);
-    } else if (x < viewW / 2) {
+      point = mul(x < viewW / 2 + panX ? left : right, h);
+    } else if (x < viewW / 2 + panX) {
       point = mul(left, h);   // roll the left-hand face up or down
       axis = cross(left, [0, 1, 0]);
     } else {
@@ -810,10 +857,11 @@
       g.rate = screenRate(g.point, cross(mv.axis, g.point));
       // Where the layer barely moves on screen (it turns almost edge-on to us), don't let
       // a short swipe become a huge angle: like the doodle, scale by the cube's size.
-      var minRate = fit * SCALE * puzzle.radius * 0.6;
+      var minRate = fit * zoom * SCALE * puzzle.radius * 0.6;
       var rl = Math.sqrt(g.rate[0] * g.rate[0] + g.rate[1] * g.rate[1]);
       if (rl < minRate && rl > 1e-9) g.rate = [g.rate[0] * minRate / rl, g.rate[1] * minRate / rl];
       g.members = membersOf(mv);
+      openCut(mv);
       g.angle = 0;
       drag.grab = g;
       busy = true;
@@ -864,6 +912,7 @@
       if (t < 1) { requestAnimationFrame(frame); return; }
       if (k !== 0) apply(gr.index, k);
       gr.members.forEach(function (p) { placePiece(p); });
+      closeCut();
       busy = false;
       if (k !== 0) userMoved({i: gr.index, t: k, o: {}});
       pump();
@@ -872,10 +921,95 @@
   }
 
   // Listen on the whole page so swipes that start beside the puzzle turn the view.
-  container.addEventListener('pointerdown', onDown);
-  container.addEventListener('pointermove', onMove);
-  container.addEventListener('pointerup', onUp);
-  container.addEventListener('pointercancel', onUp);
+  // ------------------------------------------------------------------ pinch zoom
+  // Two fingers zoom (1x to 3x) and pan; a double tap goes back to 1x. One finger still
+  // turns layers. A second finger cancels a turn the first one had started, and the
+  // finger left after a pinch does nothing until it lifts.
+  var touches = {}, pinch = null, pinchDone = false, lastTap = null;
+  function touchList() { return Object.keys(touches).map(function (k) { return touches[k]; }); }
+  function cancelDrag() {
+    if (!drag) return;
+    var gr = drag.grab;
+    drag = null;
+    if (!gr) return;
+    gr.members.forEach(function (p) { placePiece(p); }); // back where it was, no move made
+    closeCut();
+    busy = false;
+    pump();
+  }
+  function startPinch() {
+    var t = touchList(), a = t[0], b = t[1];
+    pinch = {d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2,
+             zoom: zoom, cx: viewW / 2 + panX, cy: viewH / 2 + panY};
+  }
+  function movePinch() {
+    var t = touchList(), a = t[0], b = t[1];
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    zoom = Math.max(1, Math.min(MAX_ZOOM, pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+    // The point that was under the fingers stays under them.
+    var k = zoom / pinch.zoom;
+    panX = mx - (pinch.mx - pinch.cx) * k - viewW / 2;
+    panY = my - (pinch.my - pinch.cy) * k - viewH / 2;
+    placeScene();
+  }
+  function resetZoom() {
+    var z0 = zoom, x0 = panX, y0 = panY, start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / 220), e = 1 - Math.pow(1 - t, 3);
+      zoom = z0 + (1 - z0) * e; panX = x0 * (1 - e); panY = y0 * (1 - e);
+      placeScene();
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  container.addEventListener('pointerdown', function (e) {
+    touches[e.pointerId] = {x: e.clientX, y: e.clientY, t: performance.now(), x0: e.clientX, y0: e.clientY};
+    var n = Object.keys(touches).length;
+    if (n === 2) {
+      cancelDrag();
+      try { container.setPointerCapture(e.pointerId); } catch (err) {}
+      startPinch();
+      pinchDone = true;
+      e.preventDefault();
+      return;
+    }
+    if (n > 2 || pinchDone) return;
+    onDown(e);
+  });
+  container.addEventListener('pointermove', function (e) {
+    var tp = touches[e.pointerId];
+    if (tp) { tp.x = e.clientX; tp.y = e.clientY; }
+    if (pinch) { if (Object.keys(touches).length >= 2) movePinch(); return; }
+    if (pinchDone) return;
+    onMove(e);
+  });
+  function onLift(e) {
+    var tp = touches[e.pointerId];
+    delete touches[e.pointerId];
+    var left = Object.keys(touches).length;
+    if (pinch || pinchDone) {
+      if (left < 2) pinch = null;
+      if (left === 0) pinchDone = false;
+      return;
+    }
+    var wasTurn = drag && drag.grab;
+    onUp(e);
+    // Double tap beside the cube (two quick taps, no turn) resets the zoom. On the cube
+    // it would be ambiguous: the 3x3 doodle twists a layer on a tap.
+    if (!tp || wasTurn || e.type !== 'pointerup' || pick(tp.x, tp.y)) return;
+    var now = performance.now();
+    var tap = now - tp.t < 250 && Math.hypot(tp.x - tp.x0, tp.y - tp.y0) < 10;
+    if (!tap) { lastTap = null; return; }
+    if (lastTap && now - lastTap.t < 320 && Math.hypot(tp.x - lastTap.x, tp.y - lastTap.y) < 40) {
+      lastTap = null;
+      if (zoom !== 1 || panX || panY) resetZoom();
+    } else {
+      lastTap = {t: now, x: tp.x, y: tp.y};
+    }
+  }
+  container.addEventListener('pointerup', onLift);
+  container.addEventListener('pointercancel', onLift);
   window.addEventListener('resize', layout);
 
   // ------------------------------------------------------------------ app API

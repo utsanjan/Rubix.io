@@ -15,6 +15,9 @@
                             backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     /* The doodle's black plastic. */
     .pz-face { background: #000; }
+    /* Inner faces (no sticker) only show while a layer turns and opens a gap; see openCut(). */
+    .pz-inner { display: none; }
+    .pz-inner.pz-open { display: block; }
     /* The rounded outer corners' caps: CSS border triangles (see triangleEl). */
     .pz-corner { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0;
                  border-style: solid; border-color: transparent transparent #000 transparent; }

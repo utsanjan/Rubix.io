@@ -114,7 +114,7 @@
     <string name="tutorial_title_1">Twist the layers</string>
     <string name="tutorial_text_1">Swipe across the cube to turn a row or a column.</string>
     <string name="tutorial_title_2">Look around</string>
-    <string name="tutorial_text_2">Swipe on the empty space around the cube to turn the whole cube and see its other sides.</string>
+    <string name="tutorial_text_2">Swipe on the empty space around the cube to turn the whole cube and see its other sides. Pinch to zoom in on big cubes; double-tap beside the cube to zoom back out.</string>
     <string name="tutorial_title_3">Beat the clock</string>
     <string name="tutorial_text_3">The timer starts with your first move and stops when every side shows one colour. Open the menu for the daily challenge, your statistics and settings.</string>
     <string name="tutorial_next">Next</string>

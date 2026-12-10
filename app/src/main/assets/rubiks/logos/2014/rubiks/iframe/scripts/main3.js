@@ -17,7 +17,7 @@ cube.hide();
 // corner gets a radius, and its sticker's matching corner too.
 // The renderer builds the cubelet elements after this script runs, so wait for them.
 (function roundCubeCorners(tries) {
-  var ROUND = 0.25; // radius, as a share of one cubelet
+  var ROUND = 0.2; // radius, as a share of one cubelet
   var corners = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'];
   var pending = 0;
   // Rounding each face's corner alone leaves the three faces meeting like thin
@@ -25,13 +25,14 @@ cube.hide();
   // radius r*sqrt(2) centred r in from the corner. Each face's rounded corner is
   // exactly where that sphere meets the face, so faces and cap join without a step,
   // and from any side the corner's outline is one smooth curve. The cap is drawn as
-  // small black triangles (12 slices around the diagonal, 2 rings deep); the same
+  // small black triangles (12 slices around the diagonal, 1 ring deep: 6 leave a small
+  // point at the bottom corner, a second ring costs frame rate on phones); the same
   // shape as the other cube sizes in puzzles.js.
   function v3(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
   function unit(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
   function crossP(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
   var CAP = roundCubeCorners.cap || (roundCubeCorners.cap = (function () {
-    var a = unit([1, 1, 1]), e1 = unit([1, -2, 1]), e2 = crossP(a, e1), M = 12, K = 2;
+    var a = unit([1, 1, 1]), e1 = unit([1, -2, 1]), e2 = crossP(a, e1), M = 12;
     function at(theta, phi) {
       var d = v3(v3([0, 0, 0], a, Math.cos(theta)), v3(v3([0, 0, 0], e1, Math.cos(phi)), e2, Math.sin(phi)), Math.sin(theta));
       return v3([0, 0, 0], d, Math.SQRT2);
@@ -44,18 +45,15 @@ cube.hide();
       }
       return lo;
     }
-    var tip = at(0, 0), rings = [[], []];
+    var tip = at(0, 0), ring = [];
     for (var k = 0; k < M; k++) {
       var phi = 2 * Math.PI * k / M, top = edge(phi);
-      rings[0].push(at(top / K, phi));
-      rings[1].push(at(top, phi));
+      ring.push(at(top, phi));
     }
     var tris = [];
     for (var m = 0; m < M; m++) {
       var n1 = (m + 1) % M;
-      tris.push([tip, rings[0][m], rings[0][n1]]);
-      tris.push([rings[0][m], rings[1][m], rings[1][n1]]);
-      tris.push([rings[0][m], rings[1][n1], rings[0][n1]]);
+      tris.push([tip, ring[m], ring[n1]]);
     }
     return tris;
   })());
@@ -151,6 +149,93 @@ if (controls === ERNO.Locked) {
 cube.camera.position.z = 2000;
 cube.camera.fov = 30;
 cube.camera.updateProjectionMatrix();
+
+// Pinch zoom, the same as the other cube sizes (puzzles.js): two fingers zoom (1x to 3x)
+// and pan, a double tap beside the cube goes back to 1x, one finger still turns layers.
+// Zoom narrows the camera's field of view and pan slides the camera, so the doodle's own
+// touch picking (which casts rays from this camera) stays exact.
+(function () {
+  var FOV = 30, DIST = 2000, MAX_ZOOM = 3;
+  var zoom = 1, panX = 0, panY = 0, pinch = null, pinchDone = false, lastTap = null, cubeTapAt = -1e9;
+  var touch = null; // the current one-finger touch: start time, place, whether it moved
+  function apply() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var mx = w * (zoom - 1) / 2, my = h * (zoom - 1) / 2;
+    panX = Math.max(-mx, Math.min(mx, panX));
+    panY = Math.max(-my, Math.min(my, panY));
+    var fov = 2 * Math.atan(Math.tan(FOV / 2 * Math.PI / 180) / zoom);
+    var unitsPerPx = 2 * DIST * Math.tan(fov / 2) / h; // at the cube's depth
+    cube.camera.fov = fov * 180 / Math.PI;
+    cube.camera.position.x = -panX * unitsPerPx;
+    cube.camera.position.y = panY * unitsPerPx;
+    cube.camera.updateProjectionMatrix();
+  }
+  function pts(e) { return [e.touches[0], e.touches[1]].map(function (t) { return [t.clientX, t.clientY]; }); }
+  function resetZoom() {
+    var z0 = zoom, x0 = panX, y0 = panY, start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / 220), k = 1 - Math.pow(1 - t, 3);
+      zoom = z0 + (1 - z0) * k; panX = x0 * (1 - k); panY = y0 * (1 - k);
+      apply();
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  cube.addEventListener('click', function () { cubeTapAt = performance.now(); });
+  // Capture phase on window: runs before the doodle's own touch handlers, which only
+  // ever look at the first finger, so they never see a pinch.
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length >= 2) {
+      var p = pts(e);
+      pinch = {d: Math.max(20, Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1])),
+               mx: (p[0][0] + p[1][0]) / 2, my: (p[0][1] + p[1][1]) / 2, zoom: zoom,
+               cx: window.innerWidth / 2 + panX, cy: window.innerHeight / 2 + panY};
+      pinchDone = true;
+      e.stopPropagation();
+      e.preventDefault();
+    } else if (pinchDone) {
+      e.stopPropagation();
+    } else {
+      var t = e.touches[0];
+      touch = {t: performance.now(), x: t.clientX, y: t.clientY, moved: false};
+    }
+  }, {capture: true, passive: false});
+  window.addEventListener('touchmove', function (e) {
+    if (pinch && e.touches.length >= 2) {
+      var p = pts(e), mx = (p[0][0] + p[1][0]) / 2, my = (p[0][1] + p[1][1]) / 2;
+      zoom = Math.max(1, Math.min(MAX_ZOOM, pinch.zoom * Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) / pinch.d));
+      var k = zoom / pinch.zoom; // the point under the fingers stays under them
+      panX = mx - (pinch.mx - pinch.cx) * k - window.innerWidth / 2;
+      panY = my - (pinch.my - pinch.cy) * k - window.innerHeight / 2;
+      apply();
+    }
+    if (pinchDone) { e.stopPropagation(); e.preventDefault(); return; }
+    var t = e.touches[0];
+    if (touch && Math.hypot(t.clientX - touch.x, t.clientY - touch.y) > 10) touch.moved = true;
+  }, {capture: true, passive: false});
+  window.addEventListener('touchend', function (e) {
+    if (pinchDone) {
+      if (e.touches.length < 2) pinch = null;
+      if (e.touches.length === 0) pinchDone = false;
+      return;
+    }
+    var s = touch, now = performance.now();
+    touch = null;
+    if (!s || s.moved || now - s.t > 250) { lastTap = null; return; }
+    if (lastTap && now - lastTap.t < 320 && Math.hypot(s.x - lastTap.x, s.y - lastTap.y) < 40) {
+      var first = lastTap.t;
+      lastTap = null;
+      // Only beside the cube: a tap on it twists a layer (the doodle's click).
+      setTimeout(function () {
+        if (cubeTapAt < first - 50 && (zoom !== 1 || panX || panY)) resetZoom();
+      }, 60);
+    } else {
+      lastTap = {t: now, x: s.x, y: s.y};
+    }
+  }, true);
+  window.addEventListener('resize', apply);
+})();
 if (isMobile) {
   cube.position.y = 0;
   cube.position.z = 0;

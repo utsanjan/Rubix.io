@@ -246,6 +246,46 @@ def main(raw):
     d.text((tl - ox, tb + 10 - oy), tagline, font=font(size, 400), fill=ON_SURFACE_VARIANT)
     fg.save(os.path.join(STORE, 'feature-graphic.png'), optimize=True)
 
+    large_screens(shots)
+
+
+def large_screens(shots):
+    """Extra Play Console sizes for large screens: 10:16 folded portrait, 1:1 and 4:3 unfolded."""
+    def canvas(w, h, tone, blobs):
+        img = Image.new('RGB', (w, h), tone)
+        for b in blobs:
+            blob(img, *b[:3], shade(tone, b[3]), *b[4:])
+        return img
+
+    # 10:16, folded portrait: one phone, like the phone slides.
+    w, h = 1200, 1920
+    img = canvas(w, h, TONES[1], [(w / 2, 1230, 500, 0.93, 12, 0.045, 0.0)])
+    p = phone(shots['solve'], 630)
+    drop(img, p, (w - p.width) // 2, h - p.height - 60)
+    text(img, 'A timer that keeps up', 'Starts on your first move. Stops the moment it’s solved.', width=w - 180)
+    img.save(os.path.join(STORE, 'folded-10x16.png'), optimize=True)
+
+    # 1:1, unfolded: light and dark side by side.
+    w = h = 1800
+    img = canvas(w, h, TONES[5], [(w / 2, 1150, 720, 0.93, 9, 0.07, 0.3), (1640, 330, 110, 0.88, 4, 0.12, 0.4)])
+    light, dark = phone(shots['solve'], 560), phone(shots['dark'], 560)
+    drop(img, light, w / 2 - light.width - 40, h - light.height - 70)
+    drop(img, dark, w / 2 + 40, h - dark.height - 70)
+    text(img, 'Light or dark. Always offline.', 'No ads, no accounts, nothing to sign in to.', x=120, y=120, width=w - 240)
+    img.save(os.path.join(STORE, 'unfolded-1x1.png'), optimize=True)
+
+    # 4:3, unfolded: solve, cubes and challenges, statistics.
+    w, h = 2048, 1536
+    img = canvas(w, h, TONES[0], [(w / 2, 1000, 760, 0.93, 9, 0.07, 0.2), (150, 1420, 120, 0.88, 4, 0.12, 0.4)])
+    phones = [phone(shots[k], 500) for k in ('solve', 'picker', 'stats')]
+    gap = 90
+    x = (w - sum(q.width for q in phones) - gap * 2) // 2
+    for q in phones:
+        drop(img, q, x, h - q.height - 50)
+        x += q.width + gap
+    text(img, 'Six cubes. Five challenges.', 'From 2×2 to 7×7, all played the doodle way.', x=140, y=110, width=w - 280)
+    img.save(os.path.join(STORE, 'unfolded-4x3.png'), optimize=True)
+
 
 if __name__ == '__main__':
     main(sys.argv[1])
